@@ -1,0 +1,7 @@
+li {
+    transition: 0.2s;
+}
+
+li:hover {
+    transform: translateY(-2px);
+}

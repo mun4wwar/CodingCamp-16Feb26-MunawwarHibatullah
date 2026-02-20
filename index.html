@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List - Awang</title>
+
+    <!-- CSS External -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col py-4">
+    <div class="flex-1 flex items-center justify-center p-4">
+        <!-- Main Content -->
+        <main class="bg-white w-full max-w-xl rounded-2xl shadow-xl p-6 space-y-4">
+            <!-- Header Content -->
+            <header class="text-center">
+                <h1 class="text-3xl font-bold">Todo List</h1>
+                <p class="text-sm text-gray-500">Stay Productive, stay chill</p>
+            </header>
+    
+            <!-- Form Section -->
+            <section class="flex gap-2">
+                <form id="todo-form" class="flex gap-2">
+                    <!-- Todo Input -->
+                    <input class="flex-1 border p-2 rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" type="text"
+                        id="todo-input" placeholder="What u gonna do?" />
+    
+                    <!-- Date Input -->
+                    <input class="border p-2 rounded-lg" type="date" id="todo-date" placeholder="Enter due date" />
+                </form>
+    
+                <!-- Add Button -->
+                <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition"
+                    onclick="addTodo()" type="button">
+                    Add Todo
+                </button>
+            </section>
+    
+            <!-- Action Section -->
+            <section class="flex px-2 justify-between text-sm">
+                <!-- Clear All Button -->
+                <button onclick="deleteAllTodo()" class="border rounded-lg p-2 bg-red-500 text-white hover:underline">
+                    Clear All
+                </button>
+    
+                <!-- Filter Options -->
+                <select name="filer" id="filter" onchange="displayTodos()" class="border rounded p-1">
+                    <option value="all">All</option>
+                    <option value="done">Done</option>
+                    <option value="incomplete">Incomplete</option>
+                </select>
+            </section>
+    
+            <!-- Todo List Section -->
+            <section class="pt-2">
+                <header>
+                    <h1 class="text-2xl font-semibold">List of Todos</h1>
+                </header>
+    
+                <ul class="space-y-2" id="todo-list"></ul>
+            </section>
+        </main>
+    </div>
+<hr>
+    <!-- Footer Content -->
+    <footer class="text-center text-gray-500 text-sm pb-4">
+        <p class="text-center text-gray-500 text-sm mt-4">
+            © 2026 Todo List App. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- Javascript External -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
